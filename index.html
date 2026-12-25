@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lone Wolf Arcade</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #0a0a0f; color: #eee; min-height: 100vh; padding-bottom: 70px; }
+header { padding: 1rem; text-align: center; background: #111; border-bottom: 1px solid #333; }
+h1 { color: #ff6b00; font-size: 1.8rem; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; padding: 1rem; }
+.card { background: #1a1a22; border-radius: 12px; padding: 1rem; border: 1px solid #333; transition: transform 0.2s; }
+.card:hover { transform: translateY(-4px); border-color: #ff6b00; }
+.card h3 { color: #ff6b00; margin-bottom: 0.5rem; }
+.card p { font-size: 0.9rem; color: #aaa; margin-bottom: 1rem; }
+.card a { display: inline-block; background: #ff6b00; color: #000; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: bold; }
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #111; border-top: 1px solid #333; display: flex; justify-content: space-around; padding: 0.75rem 0; z-index: 100; }
+.bottom-nav a { color: #aaa; text-decoration: none; font-size: 0.85rem; text-align: center; }
+.bottom-nav a.active, .bottom-nav a:hover { color: #ff6b00; }
+.sparky { position: fixed; bottom: 80px; right: 16px; width: 60px; height: 60px; background: #222; border-radius: 50%; border: 2px solid #ff6b00; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 99; transition: all 0.3s; }
+.sparky.minimized { width: 48px; height: 48px; }
+.sparky-icon { font-size: 1.5rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>🐺 Lone Wolf Arcade</h1>
+<p>Ozarks Gaming & VR Ecosystem — Championship Builds</p>
+</header>
+<div class="games">
+<div class="card">
+<h3>Ozarks Dirt Track</h3>
+<p>Authentic dirt oval racing. Powerslide, groove, AI opponents. Playable prototype.</p>
+<a href="dirt-track.html">Play Now</a>
+</div>
+<div class="card">
+<h3>Ozarks Zombie Survival</h3>
+<p>Atmospheric survival in the hills and lakes. Scavenge, survive waves. Prototype.</p>
+<a href="zombie-survival.html">Play Now</a>
+</div>
+<div class="card">
+<h3>Existing Library</h3>
+<p>43+ titles from 501 Arcade including Joby’s Mud Run, medal runs, Guardians, and more. Links preserved.</p>
+<a href="https://arcade-611-test.devinc1987.chatgpt.site/" target="_blank">Open Existing Arcade</a>
+</div>
+</div>
+<div class="sparky minimized" id="sparky" onclick="toggleSparky()">
+<div class="sparky-icon">🤖</div>
+</div>
+<nav class="bottom-nav">
+<a href="#" class="active">Home</a>
+<a href="#games">Games</a>
+<a href="#vr">VR</a>
+<a href="#sparky">Sparky</a>
+<a href="#profile">Profile</a>
+</nav>
+<script>
+function toggleSparky() {
+  const s = document.getElementById('sparky');
+  s.classList.toggle('minimized');
+  if (!s.classList.contains('minimized')) {
+    alert('Sparky Pack expanded! (Prototype — full features in upgrades)');
+    s.classList.add('minimized');
+  }
+}
+</script>
+</body>
+</html>
